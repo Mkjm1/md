@@ -225,6 +225,7 @@ p,li,td{color:var(--ink)}
 .brand i{animation:pulse 2.4s ease-in-out infinite}
 .mw{animation:fade .2s ease-out}.mb{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
 .toast{animation:up .3s ease-out}
+.crumb a.btn,a.btn{text-decoration:none;color:var(--ink)}a.btn.p{color:#fff}.crumb a.btn:hover{border-color:var(--pri);color:var(--pri)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -383,6 +384,11 @@ Object.assign(T.en,{crP:'Sign in with email and password or with your Google acc
 ae:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email is already registered; sign in instead.','auth/weak-password':'Weak password (at least 6 characters).','auth/invalid-email':'Invalid email.','auth/too-many-requests':'Too many attempts, try again later.','auth/popup-closed-by-user':'The Google window was closed.','auth/network-request-failed':'Check your internet connection.'}});
 const aErr=e=>t().ae[e&&e.code]||(t().err+(e&&e.code?' ('+e.code+')':''));
 
+/* ---------- welcome strings ---------- */
+Object.assign(T.ar,{welNewH:'أهلاً بك في دليل الأجهزة الطبية',welNew:'تصفّح الأجهزة وابحث عنها مجاناً. وإذا تعرف جهازاً طبياً غير موجود في الدليل، يمكنك إضافته: أنشئ حساباً أو سجّل دخولك، ثم أرسل طلب إضافة الجهاز إلى المدير، وبعد الموافقة يُنشر في الدليل ويصلك إشعار.',welNewBtn:'سجّل الدخول وأضف جهازاً',welBrowse:'تصفّح الدليل'});
+Object.assign(T.en,{welNewH:'Welcome to the Medical Devices Guide',welNew:'Browse and search devices for free. If you know a medical device that isn\u2019t in the guide, you can add it: create an account or sign in, then send an add-device request to the administrator. Once approved it is published and you are notified.',welNewBtn:'Sign in and add a device',welBrowse:'Browse the guide'});
+let nextAfterLogin=null;
+function needAuthThenAdd(){if(fs&&!U&&!isAdmin){nextAfterLogin='add';amode='up';account();return true}return false}
 /* ---------- video ---------- */
 Object.assign(T.ar,{vid:'فيديو يوضح مبدأ العمل',addVid:'إضافة فيديو',chVid:'تغيير الفيديو',rmVid:'حذف الفيديو',vidH:'فيديو مبدأ العمل',vidP:'ارفع الفيديو على YouTube (يمكن جعله «غير مدرج» Unlisted) ثم الصق رابطه هنا. يقبل أيضاً رابطاً مباشراً لملف mp4 يبدأ بـ https.',vidL:'رابط الفيديو',vidBad:'الرابط غير صالح. استخدم رابط YouTube أو رابط mp4 يبدأ بـ https.',noVid:'لم يُضف فيديو بعد'});
 Object.assign(T.en,{vid:'Video explaining the working principle',addVid:'Add video',chVid:'Change video',rmVid:'Remove video',vidH:'Working principle video',vidP:'Upload the video to YouTube (it can be Unlisted), then paste its link here. A direct https link to an mp4 file also works.',vidL:'Video link',vidBad:'Invalid link. Use a YouTube link or an https mp4 link.',noVid:'No video added yet'});
@@ -409,7 +415,7 @@ function addView(){const x=t();let h=`<div class="wrap pg"><h1>${x.addH}</h1>`;
  if(isAdmin)return h+`<p class="lead">${x.addPA}</p><form class="card2" id="af">${formHTML()}<div class="row"><button class="btn p" type="submit">${x.pub}</button></div></form></div>`;
  h+=`<p class="lead">${x.addP}</p>`;
  if(!fs)return h+`<div class="card2"><p>${x.cfgMissing}</p></div></div>`;
- if(!U)return h+`<div class="card2"><p>${x.needLogin}</p><button class="btn p" data-a="account">${x.login}</button></div></div>`;
+ if(!U)return h+`<div class="card2"><p>${x.needLogin}</p><button class="btn p" data-a="add">${x.login}</button></div></div>`;
  return h+`<div class="who">${x.from}: <b>${esc(PROF.name)}</b> — <span dir="ltr">${esc(PROF.email)}</span></div><form class="card2" id="af">${formHTML()}<div class="row"><button class="btn p" type="submit">${x.send}</button></div></form><h2 style="margin-top:20px">${x.myReq}</h2><div id="myr">${myReqList()}</div></div>`}
 function adminView(){const x=t();if(!isAdmin)return`<div class="wrap pg"><div class="card2">${x.notAdmin}</div></div>`;
  const R=REQ.slice().sort((a,b)=>b.at-a.at),P=R.filter(r=>r.status==='pending'),H=R.filter(r=>r.status!=='pending'),nA=H.filter(r=>r.status==='approved').length;
@@ -444,14 +450,14 @@ function account(){const x=t();
  <div class="row" style="justify-content:space-between">${up?'':`<button class="btn s" data-a="forgot">${x.forgot}</button>`}<button class="btn s" data-a="amode">${up?x.haveAcc:x.noAcc}</button></div>`,{now:1,mount(el){el.querySelector('#lf').addEventListener('submit',async ev=>{ev.preventDefault();const em=el.querySelector('#le').value.trim(),pw=el.querySelector('#lp').value,b=ev.target.querySelector('[type=submit]');b.disabled=true;
   try{if(up){const name=el.querySelector('#ln').value.trim();const c=await FB.createUserWithEmailAndPassword(auth,em,pw);await FB.updateProfile(c.user,{displayName:name});PROF={name,email:em};try{await FB.setDoc(FB.doc(fs,'mdg_users',c.user.uid),{name,email:em,at:Date.now()});}catch(e){console.error(e)}if(em.toLowerCase()===ADMIN){try{await FB.sendEmailVerification(c.user)}catch(e){}}afterLogin()}
   else{await FB.signInWithEmailAndPassword(auth,em,pw);afterLogin()}}catch(e){toast(aErr(e));b.disabled=false}})}})}
-function afterLogin(){closeM();toast(t().saved);if(route().v==='add')render();else chrome()}
+function afterLogin(){closeM();toast(t().saved);if(nextAfterLogin){const n=nextAfterLogin;nextAfterLogin=null;go(n);return}if(route().v==='add')render();else chrome()}
 
 function checkNotes(){if(notified||!U||isAdmin)return;const x=t(),u=MYR.filter(r=>r.status!=='pending'&&!r.seen);if(!u.length)return;notified=true;
  const body=u.map(r=>{const ok=r.status==='approved';return`<div class="who" style="border-inline-start:5px solid ${ok?'#1a9a50':'var(--acc)'}"><span class="st ${ok?'ok':'no'}">${x[ok?'ok':'no']}</span><p style="margin:6px 0 0">${ok?x.notOk:x.notNo} <b>${esc(rName(r))}</b></p>${!ok&&r.note?`<small>${x.reason}: ${esc(r.note)}</small>`:''}${ok&&r.deviceId?`<p style="margin:6px 0 0"><a href="#d-${esc(r.deviceId)}" data-a="mclose">${x.view}</a></p>`:''}</div>`}).join('');
  const m={html:`<h2>${x.notH}</h2>${body}<div class="row"><button class="btn p" data-a="mclose">${x.close}</button></div>`,onClose:()=>{u.forEach(r=>FB.updateDoc(FB.doc(fs,'mdg_requests',r.id),{seen:true}).catch(()=>{}))}};
  if(cur){MQ.unshift(cur);cur=null}show(m)}
 let welShown=false;
-function welcome(){if(welShown||isAdmin)return;welShown=true;const x=t();modal(`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></div><h2>${x.welH}</h2><p>${x.wel}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.add}</button><button class="btn" data-a="mclose">${x.later}</button></div></div>`)}
+function welcome(){if(welShown||isAdmin)return;welShown=true;const x=t();const nu=fs&&!U;modal(nu?`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></div><h2>${x.welNewH}</h2><p>${x.welNew}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.welNewBtn}</button><button class="btn" data-a="mclose">${x.welBrowse}</button></div></div>`:`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></div><h2>${x.welH}</h2><p>${x.wel}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.add}</button><button class="btn" data-a="mclose">${x.later}</button></div></div>`)}
 
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,x=t();
  if(k==='mclose'){if(a.tagName!=='A')e.preventDefault();closeM();return}
@@ -463,8 +469,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')
  if(k==='forgot'){const em=($('#le')&&$('#le').value.trim())||'';if(!em){toast(x.enterEmail);return}try{await FB.sendPasswordResetEmail(auth,em);toast(x.resetSent)}catch(er){toast(aErr(er))}return}
  if(k==='verify'){try{await FB.sendEmailVerification(U);toast(x.verifySent)}catch(er){toast(aErr(er))}return}
  if(k==='logout'){await FB.signOut(auth);closeM();go('');return}
- if(k==='add'){go('add');return}
- if(k==='welgo'){closeM();go('add');return}
+ if(k==='add'){if(needAuthThenAdd())return;go('add');return}
+ if(k==='welgo'){closeM();if(needAuthThenAdd())return;go('add');return}
  if(k==='admin'){go('admin');return}
  if(k==='cat'){catF=+a.dataset.c;soft();return}
  if(k==='jump'){e.preventDefault();const s=document.getElementById('s-'+a.dataset.k);s&&s.scrollIntoView({behavior:'smooth'});return}
