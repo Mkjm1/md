@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1821);--ink:light-dark(#10202e,#e6eef5);--mut:light-dark(#566573,#9db0c0);--pri:light-dark(#0a5c9e,#5aa9e6);--pri2:light-dark(#084a80,#7fbdf0);--acc:light-dark(#d62839,#ff6b78);--pan:light-dark(#eaf2f9,#142634);--pan2:light-dark(#f5f8fb,#112030);--line:light-dark(#d4e1ec,#223a4d);--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.2;margin:0}button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}a{color:var(--pri)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -43,7 +43,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
 <a class="brand" href="#" data-a="home"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></i><span id="bt">دليل الأجهزة الطبية</span></a>
 <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن جهاز…" autocomplete="off"></div>
 <div class="acts">
-<button class="btn s" data-a="lang" id="lb1">English</button>
+<select class="btn s lsel" id="lb1" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh">中文</option></select>
 <button class="btn s" data-a="account" id="acc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lbl" id="accl">تسجيل الدخول</span></button>
 <button class="btn s" data-a="admin" id="adm" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="lbl" id="adml">لوحة التحكم</span><span class="badge" id="pc" hidden></span></button>
 <button class="btn s p" data-a="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span class="lbl" id="addl">إضافة جهاز جديد</span></button>
@@ -225,6 +225,18 @@ p,li,td{color:var(--ink)}
 .brand i{animation:pulse 2.4s ease-in-out infinite}
 .mw{animation:fade .2s ease-out}.mb{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
 .toast{animation:up .3s ease-out}
+.lsel{appearance:auto;padding-inline:10px;cursor:pointer;max-width:130px}
+.fs{border:1px solid var(--line);border-radius:14px;padding:12px 16px 16px;margin:16px 0;background:var(--pan2)}
+.fs legend{font-weight:700;color:var(--pri);padding:0 6px;display:flex;align-items:center;gap:8px;font-size:17px}
+.fs legend em{font-style:normal;width:26px;height:26px;border-radius:7px;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:13px}
+.fs textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px;min-height:110px;resize:vertical;line-height:1.7}
+.li{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.li input{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.li input.b{flex:2 1 220px;order:2}.li .rm{order:3}
+.rm{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:22px;line-height:1;color:var(--acc)}
+.fs .add{margin-top:4px;border-style:dashed}
+.lst .li:has(.b){padding-bottom:10px;border-bottom:1px dashed var(--line)}.lst .li:has(.b):last-child{border-bottom:0}
+@media(max-width:600px){.li input.a{flex-basis:calc(100% - 52px)}.li input.b{flex-basis:100%;order:4}}
 .crumb a.btn,a.btn{text-decoration:none;color:var(--ink)}a.btn.p{color:#fff}.crumb a.btn:hover{border-color:var(--pri);color:var(--pri)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -299,11 +311,11 @@ let myLoaded=false,decLoaded=false,profLoaded=false,notified=false,dbOk=null,adm
 let upTarget=null;
 
 /* ---------- helpers ---------- */
-function F(d,k){const a=d[L]&&d[L][k];if(a&&(Array.isArray(a)?a.length:String(a).trim()))return a;const o=d[L==='ar'?'en':'ar'];return o&&o[k]?o[k]:(Array.isArray(a)?[]:'')}
-const altName=d=>{const o=d[L==='ar'?'en':'ar'];return o&&o.n||''};
+function F(d,k){for(const lg of [L,'en','ar']){const a=d[lg]&&d[lg][k];if(a&&(Array.isArray(a)?a.length:String(a).trim()))return a}return ['h','c','d','ps','t','u','s','pr','co','f'].includes(k)?[]:''}
+const altName=d=>L==='en'?'':((d.en&&d.en.n)||'');
 function lab(s){s=String(s);const i=s.indexOf(':');return i>0&&i<70?`<b>${esc(s.slice(0,i))}</b>:${esc(s.slice(i+1))}`:esc(s)}
 function split2(s){s=String(s);const i=s.indexOf(':');return i>0?[s.slice(0,i),s.slice(i+1)]:[s,'']}
-const fmtD=ms=>{try{return new Date(ms).toLocaleDateString(L==='ar'?'ar-IQ':'en-GB',{year:'numeric',month:'short',day:'numeric'})}catch(e){return''}};
+const fmtD=ms=>{try{return new Date(ms).toLocaleDateString(LOC[L]||'en-GB',{year:'numeric',month:'short',day:'numeric'})}catch(e){return''}};
 function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3800)}
 function all(){const out=[];
  BASE.forEach((b,i)=>{const o=OVR[b.id];if(o&&o.deleted)return;const d=o&&o.data?o.data:b;out.push({...d,id:b.id,cat:+(d.cat||b.cat),ord:i,img:o&&o.img,imgInt:o&&o.imgInt,video:o&&o.video})});
@@ -320,8 +332,8 @@ function nextM(){const m=MQ.shift();if(!m){cur=null;$('#mw').hidden=true;return}
 function closeM(){const m=cur;cur=null;m&&m.onClose&&m.onClose();nextM()}
 
 /* ---------- chrome ---------- */
-function chrome(){const x=t();document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=x.title;
- $('#bt').textContent=x.brand;$('#q').placeholder=x.q;$('#lb1').textContent=x.other;$('#addl').textContent=x.add;$('#adml').textContent=x.admin;
+function chrome(){const x=t();document.documentElement.lang=L;document.documentElement.dir=RTL[L]?'rtl':'ltr';document.title=x.title;
+ $('#bt').textContent=x.brand;$('#q').placeholder=x.q;$('#lb1').value=L;$('#lb1').setAttribute('aria-label',x.lang);$('#addl').textContent=x.add;$('#adml').textContent=x.admin;
  $('#accl').textContent=PROF&&PROF.name?PROF.name:x.login;$('#ftip').textContent=x.tip;$('#ftb').textContent=x.add;$('#fby').textContent=x.foot;
  $('#adm').hidden=!isAdmin;const pc=pendList().length;$('#pc').hidden=!pc;$('#pc').textContent=pc;
  if(dbOk===false){$('#note').hidden=false;$('#notet').textContent=x.offline}else $('#note').hidden=true}
@@ -329,7 +341,7 @@ function chrome(){const x=t();document.documentElement.lang=L;document.documentE
 /* ---------- home ---------- */
 let catF=0;
 function home(){const x=t(),D=all(),q=$('#q').value.trim().toLowerCase();
- const match=d=>!q||[d.ar&&d.ar.n,d.en&&d.en.n,d.ar&&d.ar.o,d.en&&d.en.o,d.id].join(' ').toLowerCase().includes(q);
+ const match=d=>!q||[d.ar&&d.ar.n,d.en&&d.en.n,d[L]&&d[L].n,d.ar&&d.ar.o,d.en&&d.en.o,d[L]&&d[L].o,d.id].join(' ').toLowerCase().includes(q);
  let h=`<section class="hero"><svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120h260l20-30 20 30h60l18 0 14-100 22 170 16-70h80l20-26 26 26h220l20-30 20 30h60l14-100 22 170 16-70h80l20-26 26 26h120" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><div class="wrap"><h1>${esc(x.title)}</h1><p>${esc(x.sub)}</p><span class="by">${esc(x.by)}</span><div class="stats"><div><b>${D.length}</b><span>${x.devs}</span></div><div><b>5</b><span>${x.secs}</span></div><div><b>2</b><span>${x.langs}</span></div></div></div></section>`;
  h+=`<div class="wrap">`;
  if(!q)h+=`<section class="intro"><div><h2>${x.introH}</h2><p>${x.intro}</p><ul>${x.cats.map((c,i)=>`<li><b>${c}:</b> ${x.catd[i]}</li>`).join('')}</ul></div><div class="incl"><b>${x.inclH}</b>${['o','h','c','d','p','t','u','s','pr','co','f'].map(k=>`<span>${x.S[k]}</span>`).join('')}<span>${x.S.img}</span><span>${x.S.imgInt}</span></div></section>`;
@@ -366,16 +378,26 @@ function device(id){const x=t(),D=all(),i=D.findIndex(d=>d.id===id);if(i<0)retur
  return`<div class="wrap dv"><div class="crumb"><a href="#" class="btn s">${L==='ar'?'→':'←'} ${x.back}</a></div>${devHead(d)}<nav class="toc2">${['o','h','c','d','p','t','u','s','pr','f'].map(k=>`<a href="#d-${esc(d.id)}" data-a="jump" data-k="${k}">${x.S[k]}</a>`).join('')}</nav>${devBody(d)}<nav class="pn">${p?`<a href="#d-${esc(p.id)}"><small>${x.prev}</small>${esc(F(p,'n'))}</a>`:'<span></span>'}${nx?`<a href="#d-${esc(nx.id)}"><small>${x.next}</small>${esc(F(nx,'n'))}</a>`:''}</nav></div>`}
 
 /* ---------- forms ---------- */
-function formHTML(d){const x=t();d=d||{cat:1,ar:{},en:{}};
- let h=`<div class="fld"><label for="fcat">${x.cat}</label><select id="fcat">${x.cats.map((c,i)=>`<option value="${i+1}" ${+d.cat===i+1?'selected':''}>${c}</option>`).join('')}</select></div>`;
- h+=`<div class="ltabs" role="group"><button type="button" data-a="ftab" data-l="ar" aria-pressed="true">العربية</button><button type="button" data-a="ftab" data-l="en" aria-pressed="false">English</button></div>`;
- for(const lg of ['ar','en']){const v=d[lg]||{},FX=T[lg].F;
-  h+=`<div class="fgrid" data-fl="${lg}" dir="${lg==='ar'?'rtl':'ltr'}" ${lg==='en'?'hidden':''}>`+FL.map(([k,ty])=>{const val=Array.isArray(v[k])?v[k].join('\n'):(v[k]||'');const idf=`f_${lg}_${k}`;const full=ty!=='l'||['c','f','h'].includes(k)?' full':'';
-   return`<div class="fld${full}"><label for="${idf}">${FX[k][0]}</label>${ty==='i'?`<input id="${idf}" value="${esc(val)}">`:`<textarea id="${idf}" rows="${ty==='t'?4:4}" placeholder="${esc(FX[k][1])}">${esc(val)}</textarea>`}${ty==='l'?`<small>${T[lg].lineHint}${FX[k][1]?' — '+esc(FX[k][1]):''}</small>`:''}</div>`}).join('')+`</div>`}
+const FT={o:'para',h:'pair',c:'pair',d:'list',p:'para',ps:'list',t:'list',u:'list',s:'pair',pr:'list',co:'list',f:'pair'};
+const FORD=['o','h','c','d','p','ps','t','u','s','pr','co','f'];
+function splitPair(k,s){s=String(s);const sep=k==='f'?'|':':';const i=s.indexOf(sep);return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:[s.trim(),'']}
+function rowHTML(lg,k,v){const X=T[lg];const rm=`<button type="button" class="rm" data-a="delrow" aria-label="${esc(X.rmItem)}" title="${esc(X.rmItem)}">×</button>`;
+ if(FT[k]==='pair'){const p=v?splitPair(k,v):['',''],ph=X.PH[k];return`<div class="li"><input class="a" value="${esc(p[0])}" placeholder="${esc(ph[0])}">${rm}<input class="b" value="${esc(p[1])}" placeholder="${esc(ph[1])}"></div>`}
+ return`<div class="li"><input class="a" value="${esc(v||'')}" placeholder="${esc(X.write)}">${rm}</div>`}
+function formHTML(d){const x=t();d=d||{cat:1,ar:{},en:{}};const A=d.ar||{},E=d.en||{};const first=L==='ar'?'ar':'en';
+ let h=`<p class="lead" style="margin-top:0">${x.formIntro}</p><div class="fgrid"><div class="fld full"><label for="fcat">${x.cat}</label><select id="fcat">${x.cats.map((c,i)=>`<option value="${i+1}" ${+d.cat===i+1?'selected':''}>${c}</option>`).join('')}</select></div><div class="fld"><label for="f_ar_n">${x.nameAr} *</label><input id="f_ar_n" dir="rtl" value="${esc(A.n||'')}"></div><div class="fld"><label for="f_en_n">${x.nameEn} *</label><input id="f_en_n" dir="ltr" value="${esc(E.n||'')}"></div></div>`;
+ h+=`<div class="fld" style="margin-bottom:0"><label>${x.contentLang}</label></div><div class="ltabs" role="group" style="margin-top:4px"><button type="button" data-a="ftab" data-l="ar" aria-pressed="${first==='ar'}">العربية</button><button type="button" data-a="ftab" data-l="en" aria-pressed="${first==='en'}">English</button></div>`;
+ for(const lg of ['ar','en']){const v=d[lg]||{},X=T[lg];
+  h+=`<div data-fl="${lg}" dir="${lg==='ar'?'rtl':'ltr'}" ${lg!==first?'hidden':''}>`+FORD.map((k,i)=>{const items=Array.isArray(v[k])?v[k]:[];
+   const body=FT[k]==='para'?`<textarea data-k="${k}" rows="4" placeholder="${esc(X.write)}">${esc(v[k]||'')}</textarea>`:`<div class="lst" data-k="${k}">${(items.length?items:['','']).map(it=>rowHTML(lg,k,it)).join('')}</div><button type="button" class="btn s add" data-a="addrow" data-k="${k}" data-lg="${lg}">+ ${esc(X.addItem)}</button>`;
+   return`<fieldset class="fs"><legend><em>${i+1}</em>${esc(X.S[k])}</legend>${body}</fieldset>`}).join('')+`</div>`}
  return h}
-function readForm(root){const o={cat:+root.querySelector('#fcat').value,ar:{},en:{}};
- for(const lg of ['ar','en'])for(const[k,ty]of FL){const v=root.querySelector(`#f_${lg}_${k}`).value;o[lg][k]=ty==='l'?v.split('\n').map(s=>s.trim()).filter(Boolean):v.trim()}
- if(!((o.ar.n&&o.ar.o)||(o.en.n&&o.en.o))){toast(t().req1);return null}return o}
+function readForm(root){const o={cat:+root.querySelector('#fcat').value,ar:{n:root.querySelector('#f_ar_n').value.trim()},en:{n:root.querySelector('#f_en_n').value.trim()}};
+ for(const lg of ['ar','en']){const g=root.querySelector(`[data-fl="${lg}"]`);for(const k of FORD){
+  if(FT[k]==='para'){o[lg][k]=g.querySelector(`textarea[data-k="${k}"]`).value.trim();continue}
+  o[lg][k]=[...g.querySelectorAll(`.lst[data-k="${k}"] .li`)].map(li=>{const a=li.querySelector('.a').value.trim(),b=li.querySelector('.b'),bv=b?b.value.trim():'';if(!a&&!bv)return'';if(!b)return a;return bv?(a?a+(k==='f'?' | ':': ')+bv:bv):a}).filter(Boolean)}}
+ if(!o.ar.n||!o.en.n||!(o.ar.o||o.en.o)){toast(t().reqNames);return null}return o}
+
 
 /* ---------- extra strings for Firebase ---------- */
 Object.assign(T.ar,{crP:'سجّل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google.',signin:'تسجيل الدخول',signup:'إنشاء حساب جديد',pass:'كلمة المرور',pass6:'6 أحرف على الأقل',google:'المتابعة بحساب Google',forgot:'نسيت كلمة المرور؟',noAcc:'ليس لديك حساب؟ أنشئ حساباً',haveAcc:'لديك حساب؟ سجّل الدخول',logout:'تسجيل الخروج',resetSent:'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك.',enterEmail:'اكتب بريدك الإلكتروني أولاً.',welcomeU:'أهلاً',verifyNote:'لم يتم تأكيد بريدك الإلكتروني بعد.',verifyBtn:'إرسال رابط التأكيد',verifySent:'أرسلنا رابط التأكيد إلى بريدك. بعد التأكيد سجّل الخروج والدخول مرة أخرى.',adminVerify:'هذا هو بريد المدير لكنه غير مؤكد. أكّد البريد من الرابط المرسل ثم سجّل الدخول مجدداً لتفعيل لوحة التحكم.',cfgMissing:'لم يتم ربط الموقع بـ Firebase بعد. أضف بيانات المشروع في ملف firebase-config.js.',offline:'تعذر الاتصال بقاعدة البيانات الآن؛ يمكنك تصفح الدليل.',
@@ -423,6 +445,88 @@ function adminView(){const x=t();if(!isAdmin)return`<div class="wrap pg"><div cl
 function openReq(rid){const x=t(),r=REQ.find(i=>i.id===rid);if(!r)return;const s=stOf(r),d={...r,id:'preview'};
  modal(`<div class="who"><b>${x.from}:</b> ${esc(r.name||x.guest)} — <span dir="ltr">${esc(r.email||'')}</span><br><b>${x.sentAt}:</b> ${fmtD(r.at)} &nbsp; <span class="st ${s}">${x[s]}</span>${r.note?`<br><b>${x.reason}:</b> ${esc(r.note)}`:''}</div>${devHead(d,1)}${devBody(d,1)}${s==='pend'?`<div class="fld"><label for="rn">${x.rejNote}</label><textarea id="rn" rows="2"></textarea></div><div class="row"><button class="btn p" data-a="approve" data-rid="${esc(rid)}">${x.approve}</button><button class="btn r" data-a="reject" data-rid="${esc(rid)}">${x.reject}</button></div>`:''}`,{wide:1,now:1})}
 
+/* ---------- languages ---------- */
+const LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['es','Español'],['ru','Русский'],['zh','中文']];
+const RTL={ar:1};
+const LOC={ar:'ar-IQ',en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',zh:'zh-CN'};
+Object.assign(T.ar,{nameAr:'اسم الجهاز بالعربية',nameEn:'اسم الجهاز بالإنكليزية',addItem:'إضافة عنصر',rmItem:'حذف',contentLang:'لغة كتابة المحتوى',formIntro:'املأ الأقسام بالترتيب. كل قسم فيه خانات جاهزة، واضغط «إضافة عنصر» إذا تحتاج أكثر.',reqNames:'اكتب اسم الجهاز بالعربية والإنكليزية، والنبذة بإحدى اللغتين على الأقل.',write:'اكتب هنا…',PH:{h:['السنة','الحدث'],c:['اسم المكوّن','وظيفته'],s:['الخاصية','القيمة'],f:['العطل','الحل']},q:'ابحث عن جهاز بأي لغة…',lang:'اللغة'});
+Object.assign(T.en,{nameAr:'Device name in Arabic',nameEn:'Device name in English',addItem:'Add item',rmItem:'Remove',contentLang:'Content language',formIntro:'Fill in the sections in order. Each section has ready fields; press “Add item” if you need more.',reqNames:'Enter the device name in Arabic and English, and the overview in at least one language.',write:'Write here…',PH:{h:['Year','Event'],c:['Component','Function'],s:['Parameter','Value'],f:['Fault','Solution']},q:'Search a device in any language…',lang:'Language'});
+const UI={
+fr:{title:'Guide complet des dispositifs médicaux',brand:'Guide des dispositifs médicaux',sub:'Une encyclopédie scientifique complète couvrant la plupart des dispositifs médicaux utilisés dans les hôpitaux, les laboratoires, les blocs opératoires et les cabinets dentaires.',by:'Préparé par l’ingénieur Mahdi Karim',q:'Rechercher un appareil dans n’importe quelle langue…',devs:'appareils',secs:'sections',langs:'langues',all:'Tous',add:'Ajouter un appareil',login:'Se connecter',admin:'Tableau de bord',lang:'Langue',
+introH:'Introduction',intro:'Ce guide est une référence scientifique complète sur les principaux dispositifs de la santé moderne, conçue pour les ingénieurs biomédicaux, les médecins, les techniciens et les étudiants en sciences de la santé. Les appareils sont classés en cinq sections :',inclH:'Chaque appareil comprend',
+cats:['Appareils de diagnostic','Appareils thérapeutiques','Appareils de maintien des fonctions vitales','Appareils de laboratoire','Appareils dentaires'],
+catd:['Utilisés pour diagnostiquer les maladies','Utilisés pour traiter les patients','Vitaux pour maintenir les patients en vie','Utilisés pour les analyses et examens','Spécialisés dans les soins bucco-dentaires'],
+badge:['Diagnostic','Thérapeutique','Maintien vital','Laboratoire','Dentaire'],
+S:{o:'Présentation',h:'Historique et évolution',img:'Image principale de l’appareil',imgInt:'Image des composants internes',c:'Composants principaux',d:'Schéma fonctionnel',p:'Principe de fonctionnement',ps:'Étapes',t:'Types',u:'Utilisations',s:'Caractéristiques techniques',pr:'Avantages',co:'Inconvénients',f:'Pannes courantes et solutions'},
+spec:'Paramètre',val:'Valeur',fault:'Panne',fix:'Solution',noimg:'Aucune image pour le moment',upimg:'Téléverser une image',chimg:'Changer l’image',rmimg:'Supprimer l’image',zoom:'Aperçu et zoom',edit:'Modifier',del:'Supprimer',back:'Retour à l’index',prev:'Précédent',next:'Suivant',num:'Appareil n°',none:'Aucun appareil ne correspond à votre recherche',newT:'Nouveau',
+tip:'Remarque : tout utilisateur peut demander à l’administrateur d’ajouter un appareil via « Ajouter un appareil » ; il est publié après approbation.',foot:'© Guide complet des dispositifs médicaux — préparé par l’ingénieur Mahdi Karim. À des fins éducatives et de référence.',
+welH:'Bienvenue dans le guide des dispositifs médicaux',wel:'Vous connaissez un appareil médical absent du guide ? Envoyez une demande d’ajout à l’administrateur. Après validation, il est publié et vous êtes informé du résultat.',later:'Plus tard',
+accH:'Mon compte',crH:'Créer un compte / Se connecter',crP:'Connectez-vous avec votre e-mail et mot de passe ou avec votre compte Google.',name:'Nom complet',email:'E-mail',save:'Enregistrer',saved:'Enregistré',create:'Créer le compte',myReq:'Mes demandes',noReq:'Vous n’avez encore envoyé aucune demande.',pend:'En attente',ok:'Approuvée',no:'Refusée',
+addH:'Ajouter un nouvel appareil',addP:'Remplissez les informations dans le même ordre que le guide. La demande est envoyée à l’administrateur et publiée après approbation. Les images sont ajoutées par l’administrateur uniquement.',addPA:'Vous êtes l’administrateur : l’appareil est publié dès l’enregistrement.',needLogin:'Connectez-vous d’abord pour envoyer une demande.',cat:'Section',send:'Envoyer la demande à l’administrateur',pub:'Enregistrer et publier',sent:'Votre demande a été envoyée. Vous serez informé de son approbation ou de son refus.',
+admH:'Tableau de bord de l’administrateur',admP:'Examinez les demandes, approuvez-les ou refusez-les, et gérez les appareils et les images.',kP:'Demandes en attente',kA:'Approuvées',kR:'Refusées',kD:'Appareils publiés',tP:'Demandes en attente',tH:'Historique',noPend:'Aucune demande en attente.',noHist:'Aucun historique.',from:'Envoyé par',sentAt:'Envoyé le',approve:'Approuver et publier',reject:'Refuser',rejNote:'Motif du refus (facultatif, visible par l’utilisateur)',approved:'Approuvé et publié',rejected:'Demande refusée',notAdmin:'Cette page est réservée à l’administrateur.',addDirect:'Ajouter un appareil directement',
+delQ:'Supprimer cet appareil du guide ?',delY:'Oui, supprimer',cancel:'Annuler',deleted:'Appareil supprimé',editH:'Modifier l’appareil',upl:'Téléversement de l’image…',upd:'Image mise à jour',notH:'Message de l’administrateur',notOk:'L’administrateur a approuvé votre demande et publié :',notNo:'L’administrateur a refusé votre demande d’ajout :',reason:'Motif',view:'Voir l’appareil',close:'OK',offline:'La base de données est inaccessible pour le moment ; vous pouvez parcourir le guide.',err:'Une erreur s’est produite, veuillez réessayer.',guest:'Invité',
+signin:'Se connecter',signup:'Créer un compte',pass:'Mot de passe',pass6:'Au moins 6 caractères',google:'Continuer avec Google',forgot:'Mot de passe oublié ?',noAcc:'Pas de compte ? Créez-en un',haveAcc:'Déjà un compte ? Connectez-vous',logout:'Se déconnecter',resetSent:'Lien de réinitialisation envoyé à votre e-mail.',enterEmail:'Saisissez d’abord votre e-mail.',welcomeU:'Bonjour',
+welNewH:'Bienvenue dans le guide des dispositifs médicaux',welNew:'Parcourez et recherchez les appareils gratuitement. Si un appareil manque, vous pouvez l’ajouter : créez un compte ou connectez-vous, puis envoyez une demande à l’administrateur. Après validation, il est publié et vous êtes informé.',welNewBtn:'Se connecter et ajouter un appareil',welBrowse:'Parcourir le guide',
+vid:'Vidéo expliquant le principe de fonctionnement',addVid:'Ajouter une vidéo',chVid:'Changer la vidéo',rmVid:'Supprimer la vidéo',vidH:'Vidéo du principe de fonctionnement',vidL:'Lien de la vidéo',noVid:'Aucune vidéo pour le moment',
+nameAr:'Nom de l’appareil en arabe',nameEn:'Nom de l’appareil en anglais',addItem:'Ajouter un élément',rmItem:'Supprimer',contentLang:'Langue du contenu',formIntro:'Remplissez les sections dans l’ordre. Chaque section contient des champs prêts ; appuyez sur « Ajouter un élément » si besoin.',reqNames:'Saisissez le nom de l’appareil en arabe et en anglais, et la présentation dans au moins une langue.',write:'Écrivez ici…',PH:{h:['Année','Événement'],c:['Composant','Fonction'],s:['Paramètre','Valeur'],f:['Panne','Solution']}},
+es:{title:'Guía completa de equipos médicos',brand:'Guía de equipos médicos',sub:'Una enciclopedia científica integral que abarca la mayoría de los equipos médicos utilizados en hospitales, laboratorios, quirófanos y clínicas dentales.',by:'Elaborado por el ingeniero Mahdi Karim',q:'Busca un equipo en cualquier idioma…',devs:'equipos',secs:'secciones',langs:'idiomas',all:'Todos',add:'Añadir equipo',login:'Iniciar sesión',admin:'Panel',lang:'Idioma',
+introH:'Introducción',intro:'Esta guía es una referencia científica completa sobre los equipos más importantes de la sanidad moderna, pensada para ingenieros biomédicos, médicos, técnicos y estudiantes de ciencias de la salud. Los equipos se clasifican en cinco secciones:',inclH:'Cada equipo incluye',
+cats:['Equipos de diagnóstico','Equipos terapéuticos','Equipos de soporte vital','Equipos de laboratorio','Equipos dentales'],
+catd:['Para diagnosticar enfermedades','Para tratar a los pacientes','Vitales para mantener la vida del paciente','Para análisis y pruebas de laboratorio','Especializados en salud bucodental'],
+badge:['Diagnóstico','Terapéutico','Soporte vital','Laboratorio','Dental'],
+S:{o:'Descripción general',h:'Historia y evolución',img:'Imagen principal del equipo',imgInt:'Imagen de los componentes internos',c:'Componentes principales',d:'Diagrama de bloques',p:'Principio de funcionamiento',ps:'Etapas',t:'Tipos',u:'Usos',s:'Especificaciones técnicas',pr:'Ventajas',co:'Desventajas',f:'Fallos comunes y soluciones'},
+spec:'Parámetro',val:'Valor',fault:'Fallo',fix:'Solución',noimg:'Aún no hay imagen',upimg:'Subir imagen',chimg:'Cambiar imagen',rmimg:'Eliminar imagen',zoom:'Vista previa y zoom',edit:'Editar',del:'Eliminar',back:'Volver al índice',prev:'Anterior',next:'Siguiente',num:'Equipo n.º',none:'Ningún equipo coincide con la búsqueda',newT:'Nuevo',
+tip:'Nota: cualquier usuario puede pedir al administrador que añada un equipo desde «Añadir equipo»; se publica tras su aprobación.',foot:'© Guía completa de equipos médicos — elaborada por el ingeniero Mahdi Karim. Con fines educativos y de referencia.',
+welH:'Bienvenido a la guía de equipos médicos',wel:'¿Conoces un equipo médico que no está en la guía? Envía una solicitud al administrador. Tras revisarla y aprobarla se publica y recibes un aviso.',later:'Más tarde',
+accH:'Mi cuenta',crH:'Crear cuenta / Iniciar sesión',crP:'Inicia sesión con tu correo y contraseña o con tu cuenta de Google.',name:'Nombre completo',email:'Correo electrónico',save:'Guardar',saved:'Guardado',create:'Crear cuenta',myReq:'Mis solicitudes',noReq:'Aún no has enviado solicitudes.',pend:'Pendiente',ok:'Aprobada',no:'Rechazada',
+addH:'Añadir un nuevo equipo',addP:'Completa los datos en el mismo orden que la guía. La solicitud se envía al administrador y se publica tras su aprobación. Las imágenes las añade solo el administrador.',addPA:'Eres el administrador: el equipo se publica al guardar.',needLogin:'Inicia sesión primero para enviar una solicitud.',cat:'Sección',send:'Enviar solicitud al administrador',pub:'Guardar y publicar',sent:'Tu solicitud se ha enviado. Recibirás un aviso cuando se apruebe o rechace.',
+admH:'Panel del administrador',admP:'Revisa las solicitudes, apruébalas o recházalas y gestiona equipos e imágenes.',kP:'Solicitudes pendientes',kA:'Aprobadas',kR:'Rechazadas',kD:'Equipos publicados',tP:'Solicitudes pendientes',tH:'Historial',noPend:'No hay solicitudes pendientes.',noHist:'Aún no hay historial.',from:'Enviado por',sentAt:'Enviado el',approve:'Aprobar y publicar',reject:'Rechazar',rejNote:'Motivo del rechazo (opcional, lo verá el usuario)',approved:'Aprobado y publicado',rejected:'Solicitud rechazada',notAdmin:'Esta página es solo para el administrador.',addDirect:'Añadir equipo directamente',
+delQ:'¿Eliminar este equipo de la guía?',delY:'Sí, eliminar',cancel:'Cancelar',deleted:'Equipo eliminado',editH:'Editar equipo',upl:'Subiendo imagen…',upd:'Imagen actualizada',notH:'Mensaje del administrador',notOk:'El administrador aprobó tu solicitud y publicó:',notNo:'El administrador rechazó tu solicitud para añadir:',reason:'Motivo',view:'Ver equipo',close:'Aceptar',offline:'No se puede acceder a la base de datos ahora; puedes seguir consultando la guía.',err:'Algo salió mal, inténtalo de nuevo.',guest:'Invitado',
+signin:'Iniciar sesión',signup:'Crear cuenta',pass:'Contraseña',pass6:'Al menos 6 caracteres',google:'Continuar con Google',forgot:'¿Olvidaste la contraseña?',noAcc:'¿No tienes cuenta? Créala',haveAcc:'¿Ya tienes cuenta? Inicia sesión',logout:'Cerrar sesión',resetSent:'Te enviamos un enlace para restablecer la contraseña.',enterEmail:'Escribe primero tu correo.',welcomeU:'Hola',
+welNewH:'Bienvenido a la guía de equipos médicos',welNew:'Consulta y busca equipos gratis. Si falta algún equipo, puedes añadirlo: crea una cuenta o inicia sesión y envía una solicitud al administrador. Tras su aprobación se publica y recibes un aviso.',welNewBtn:'Iniciar sesión y añadir equipo',welBrowse:'Explorar la guía',
+vid:'Vídeo que explica el principio de funcionamiento',addVid:'Añadir vídeo',chVid:'Cambiar vídeo',rmVid:'Eliminar vídeo',vidH:'Vídeo del principio de funcionamiento',vidL:'Enlace del vídeo',noVid:'Aún no hay vídeo',
+nameAr:'Nombre del equipo en árabe',nameEn:'Nombre del equipo en inglés',addItem:'Añadir elemento',rmItem:'Quitar',contentLang:'Idioma del contenido',formIntro:'Completa las secciones en orden. Cada sección tiene campos listos; pulsa «Añadir elemento» si necesitas más.',reqNames:'Escribe el nombre del equipo en árabe e inglés, y la descripción en al menos un idioma.',write:'Escribe aquí…',PH:{h:['Año','Acontecimiento'],c:['Componente','Función'],s:['Parámetro','Valor'],f:['Fallo','Solución']}},
+ru:{title:'Полный справочник медицинского оборудования',brand:'Справочник медоборудования',sub:'Комплексная научная энциклопедия, охватывающая большинство медицинских приборов, используемых в больницах, лабораториях, операционных и стоматологических клиниках.',by:'Подготовил инженер Махди Карим',q:'Поиск прибора на любом языке…',devs:'приборов',secs:'разделов',langs:'языков',all:'Все',add:'Добавить прибор',login:'Войти',admin:'Панель управления',lang:'Язык',
+introH:'Введение',intro:'Этот справочник — полное научное руководство по важнейшим приборам современной медицины для биомедицинских инженеров, врачей, техников и студентов медицинских специальностей. Приборы разделены на пять разделов:',inclH:'Для каждого прибора',
+cats:['Диагностические приборы','Терапевтические приборы','Приборы жизнеобеспечения','Лабораторные приборы','Стоматологическое оборудование'],
+catd:['Для диагностики заболеваний','Для лечения пациентов','Жизненно важны для поддержания жизни','Для лабораторных анализов и исследований','Для ухода за полостью рта и зубами'],
+badge:['Диагностика','Терапия','Жизнеобеспечение','Лаборатория','Стоматология'],
+S:{o:'Общие сведения',h:'История и развитие',img:'Основное изображение прибора',imgInt:'Изображение внутренних компонентов',c:'Основные компоненты',d:'Блок-схема',p:'Принцип работы',ps:'Этапы',t:'Виды',u:'Применение',s:'Технические характеристики',pr:'Преимущества',co:'Недостатки',f:'Типичные неисправности и решения'},
+spec:'Параметр',val:'Значение',fault:'Неисправность',fix:'Решение',noimg:'Изображение ещё не добавлено',upimg:'Загрузить изображение',chimg:'Заменить изображение',rmimg:'Удалить изображение',zoom:'Просмотр и увеличение',edit:'Изменить',del:'Удалить',back:'Назад к оглавлению',prev:'Предыдущий',next:'Следующий',num:'Прибор №',none:'Ничего не найдено',newT:'Новый',
+tip:'Примечание: любой пользователь может попросить администратора добавить прибор через «Добавить прибор»; он публикуется после одобрения.',foot:'© Полный справочник медицинского оборудования — подготовил инженер Махди Карим. Для образовательных и справочных целей.',
+welH:'Добро пожаловать в справочник медицинского оборудования',wel:'Знаете прибор, которого нет в справочнике? Отправьте запрос администратору. После проверки и одобрения он будет опубликован, и вы получите уведомление.',later:'Позже',
+accH:'Мой аккаунт',crH:'Регистрация / Вход',crP:'Войдите по e-mail и паролю или через аккаунт Google.',name:'Полное имя',email:'E-mail',save:'Сохранить',saved:'Сохранено',create:'Создать аккаунт',myReq:'Мои запросы',noReq:'Вы ещё не отправляли запросов.',pend:'На рассмотрении',ok:'Одобрен',no:'Отклонён',
+addH:'Добавить новый прибор',addP:'Заполните сведения в том же порядке, что и в справочнике. Запрос уйдёт администратору и будет опубликован после одобрения. Изображения добавляет только администратор.',addPA:'Вы администратор: прибор публикуется сразу после сохранения.',needLogin:'Сначала войдите, чтобы отправить запрос.',cat:'Раздел',send:'Отправить запрос администратору',pub:'Сохранить и опубликовать',sent:'Запрос отправлен. Вы получите уведомление об одобрении или отказе.',
+admH:'Панель администратора',admP:'Проверяйте запросы, одобряйте или отклоняйте их, управляйте приборами и изображениями.',kP:'Запросы на рассмотрении',kA:'Одобрено',kR:'Отклонено',kD:'Опубликовано приборов',tP:'Запросы на рассмотрении',tH:'История',noPend:'Нет запросов на рассмотрении.',noHist:'История пуста.',from:'Отправитель',sentAt:'Дата отправки',approve:'Одобрить и опубликовать',reject:'Отклонить',rejNote:'Причина отказа (необязательно, увидит пользователь)',approved:'Одобрено и опубликовано',rejected:'Запрос отклонён',notAdmin:'Эта страница только для администратора.',addDirect:'Добавить прибор напрямую',
+delQ:'Удалить этот прибор из справочника?',delY:'Да, удалить',cancel:'Отмена',deleted:'Прибор удалён',editH:'Изменить прибор',upl:'Загрузка изображения…',upd:'Изображение обновлено',notH:'Сообщение администратора',notOk:'Администратор одобрил ваш запрос и опубликовал:',notNo:'Администратор отклонил ваш запрос на добавление:',reason:'Причина',view:'Открыть прибор',close:'ОК',offline:'База данных сейчас недоступна; вы можете просматривать справочник.',err:'Произошла ошибка, попробуйте ещё раз.',guest:'Гость',
+signin:'Войти',signup:'Создать аккаунт',pass:'Пароль',pass6:'Не менее 6 символов',google:'Продолжить с Google',forgot:'Забыли пароль?',noAcc:'Нет аккаунта? Создайте',haveAcc:'Есть аккаунт? Войдите',logout:'Выйти',resetSent:'Ссылка для сброса пароля отправлена на вашу почту.',enterEmail:'Сначала введите e-mail.',welcomeU:'Здравствуйте',
+welNewH:'Добро пожаловать в справочник медицинского оборудования',welNew:'Просматривайте и ищите приборы бесплатно. Если какого-то прибора нет, вы можете добавить его: зарегистрируйтесь или войдите и отправьте запрос администратору. После одобрения он будет опубликован, а вы получите уведомление.',welNewBtn:'Войти и добавить прибор',welBrowse:'Просмотреть справочник',
+vid:'Видео о принципе работы',addVid:'Добавить видео',chVid:'Заменить видео',rmVid:'Удалить видео',vidH:'Видео о принципе работы',vidL:'Ссылка на видео',noVid:'Видео ещё не добавлено',
+nameAr:'Название прибора на арабском',nameEn:'Название прибора на английском',addItem:'Добавить пункт',rmItem:'Удалить',contentLang:'Язык содержания',formIntro:'Заполните разделы по порядку. В каждом разделе есть готовые поля; нажмите «Добавить пункт», если нужно больше.',reqNames:'Укажите название прибора на арабском и английском и общие сведения хотя бы на одном языке.',write:'Пишите здесь…',PH:{h:['Год','Событие'],c:['Компонент','Функция'],s:['Параметр','Значение'],f:['Неисправность','Решение']}},
+zh:{title:'医疗设备综合指南',brand:'医疗设备指南',sub:'一部全面的科学百科，涵盖医院、实验室、手术室和牙科诊所使用的大多数医疗设备。',by:'编写：Mahdi Karim 工程师',q:'用任意语言搜索设备…',devs:'台设备',secs:'个类别',langs:'种语言',all:'全部',add:'添加新设备',login:'登录',admin:'管理面板',lang:'语言',
+introH:'简介',intro:'本指南是现代医疗中最重要设备的综合科学参考，面向生物医学工程师、医生、技术人员和医学专业学生。设备按用途分为五大类：',inclH:'每台设备包括',
+cats:['诊断设备','治疗设备','生命支持设备','实验室设备','牙科设备'],
+catd:['用于诊断疾病','用于治疗患者','维持患者生命的关键设备','用于实验室分析和检测','专用于口腔和牙齿护理'],
+badge:['诊断','治疗','生命支持','实验室','牙科'],
+S:{o:'概述',h:'历史与发展',img:'设备主图',imgInt:'内部组件图',c:'主要组成部分',d:'方框图',p:'工作原理',ps:'工作步骤',t:'类型',u:'用途',s:'技术参数',pr:'优点',co:'缺点',f:'常见故障及解决方法'},
+spec:'参数',val:'数值',fault:'故障',fix:'解决方法',noimg:'暂无图片',upimg:'上传图片',chimg:'更换图片',rmimg:'删除图片',zoom:'预览与放大',edit:'编辑',del:'删除',back:'返回目录',prev:'上一个',next:'下一个',num:'设备编号',none:'没有符合搜索条件的设备',newT:'新',
+tip:'提示：任何用户都可以通过“添加新设备”向管理员申请添加设备，经管理员批准后发布。',foot:'© 医疗设备综合指南 — 由 Mahdi Karim 工程师编写，仅供教学与参考。',
+welH:'欢迎使用医疗设备指南',wel:'知道指南中没有的医疗设备吗？向管理员提交添加申请，审核通过后即会发布，并通知您结果。',later:'稍后',
+accH:'我的账户',crH:'注册 / 登录',crP:'使用电子邮箱和密码或 Google 账户登录。',name:'姓名',email:'电子邮箱',save:'保存',saved:'已保存',create:'创建账户',myReq:'我的申请',noReq:'您还没有提交任何申请。',pend:'待审核',ok:'已批准',no:'已拒绝',
+addH:'添加新设备',addP:'请按指南的顺序填写设备信息。申请将发送给管理员审核，批准后发布。图片仅由管理员添加。',addPA:'您是管理员：保存后设备立即发布。',needLogin:'请先登录再提交申请。',cat:'类别',send:'提交给管理员',pub:'保存并发布',sent:'您的申请已提交，批准或拒绝后会通知您。',
+admH:'管理员面板',admP:'审核用户申请，批准或拒绝，并管理设备和图片。',kP:'待审核申请',kA:'已批准',kR:'已拒绝',kD:'已发布设备',tP:'待审核申请',tH:'审核记录',noPend:'当前没有待审核的申请。',noHist:'暂无记录。',from:'提交人',sentAt:'提交时间',approve:'批准并发布',reject:'拒绝',rejNote:'拒绝原因（可选，用户可见）',approved:'已批准并发布',rejected:'申请已拒绝',notAdmin:'此页面仅供管理员使用。',addDirect:'直接添加设备',
+delQ:'确定要从指南中删除此设备吗？',delY:'是，删除',cancel:'取消',deleted:'设备已删除',editH:'编辑设备',upl:'正在上传图片…',upd:'图片已更新',notH:'管理员消息',notOk:'管理员已批准您的申请并发布：',notNo:'管理员拒绝了您的添加申请：',reason:'原因',view:'查看设备',close:'确定',offline:'暂时无法连接数据库，您仍可浏览指南。',err:'出现错误，请重试。',guest:'访客',
+signin:'登录',signup:'创建账户',pass:'密码',pass6:'至少 6 个字符',google:'使用 Google 继续',forgot:'忘记密码？',noAcc:'没有账户？立即注册',haveAcc:'已有账户？登录',logout:'退出登录',resetSent:'重置密码链接已发送到您的邮箱。',enterEmail:'请先输入电子邮箱。',welcomeU:'您好',
+welNewH:'欢迎使用医疗设备指南',welNew:'免费浏览和搜索设备。如果缺少某台设备，您可以添加：注册或登录后向管理员提交申请，批准后即会发布并通知您。',welNewBtn:'登录并添加设备',welBrowse:'浏览指南',
+vid:'工作原理讲解视频',addVid:'添加视频',chVid:'更换视频',rmVid:'删除视频',vidH:'工作原理视频',vidL:'视频链接',noVid:'暂无视频',
+nameAr:'设备阿拉伯语名称',nameEn:'设备英文名称',addItem:'添加一项',rmItem:'删除',contentLang:'内容语言',formIntro:'请按顺序填写各部分。每部分都有现成的输入框，需要更多时点击“添加一项”。',reqNames:'请填写设备的阿拉伯语和英文名称，并至少用一种语言填写概述。',write:'在此填写…',PH:{h:['年份','事件'],c:['组件','功能'],s:['参数','数值'],f:['故障','解决方法']}}};
+const deep=(a,b)=>{const o=Array.isArray(a)?[...a]:{...a};for(const k in b)o[k]=(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])?deep(a[k],b[k]):b[k];return o};
+for(const lg in UI)T[lg]=deep(T.en,UI[lg]);
+if(!T[L])L='ar';
+const I18N={},I18NP={};
+function loadLang(lg){if(lg==='ar'||lg==='en'||I18N[lg])return Promise.resolve();if(I18NP[lg])return I18NP[lg];
+ return I18NP[lg]=fetch('i18n/'+lg+'.json').then(r=>r.ok?r.json():{}).then(j=>{I18N[lg]=j||{};BASE.forEach(b=>{if(I18N[lg][b.id])b[lg]=I18N[lg][b.id]})}).catch(()=>{I18N[lg]={}})}
+async function setLang(lg){L=lg;try{localStorage.setItem('mdlang',L)}catch(e){}await loadLang(lg);soft()}
 /* ---------- motion ---------- */
 let softing=false;
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -30px 0px'}):null;
@@ -462,7 +566,8 @@ function welcome(){if(welShown||isAdmin)return;welShown=true;const x=t();const n
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,x=t();
  if(k==='mclose'){if(a.tagName!=='A')e.preventDefault();closeM();return}
  if(k==='home'){e.preventDefault();$('#q').value='';catF=0;go('');return}
- if(k==='lang'){L=L==='ar'?'en':'ar';try{localStorage.setItem('mdlang',L)}catch(er){}soft();return}
+ if(k==='addrow'){const lst=a.previousElementSibling;lst.insertAdjacentHTML('beforeend',rowHTML(a.dataset.lg,a.dataset.k,''));lst.lastElementChild.querySelector('input').focus();return}
+ if(k==='delrow'){const li=a.closest('.li'),lst=li.parentElement;if(lst.children.length>1)li.remove();else li.querySelectorAll('input').forEach(i=>i.value='');return}
  if(k==='account'){account();return}
  if(k==='amode'){amode=amode==='in'?'up':'in';account();return}
  if(k==='google'){try{await FB.signInWithPopup(auth,new FB.GoogleAuthProvider());afterLogin()}catch(er){toast(aErr(er))}return}
@@ -498,11 +603,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden
 $('#mw').addEventListener('click',e=>{if(e.target.id==='mw')closeM()});
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
 $('#lbi').addEventListener('click',()=>$('#lb').classList.toggle('z'));
+$('#lb1').addEventListener('change',e=>setLang(e.target.value));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.closest&&e.target.closest('.li')){e.preventDefault();const b=e.target.closest('.lst').nextElementSibling;b&&b.click()}});
 let qT;$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{if(route().v!=='home'){location.hash=''}else{const m=$('#main');const y=scrollY;m.innerHTML=home();scrollTo(0,Math.min(y,document.querySelector('.chips')?.offsetTop||0))}},180)});
 addEventListener('hashchange',()=>{render();const r=route();if(r.v!=='home'||!$('#q').value)scrollTo(0,0)});
 
 /* ---------- boot ---------- */
-const dataP=Promise.resolve([JSON.parse(document.getElementById('devdata').textContent)]).then(a=>{BASE=a.flat();BIDS=new Set(BASE.map(b=>b.id));render()}).catch(()=>{$('#main').innerHTML='<div class="wrap empty">Error loading data</div>'});
+const dataP=Promise.resolve([JSON.parse(document.getElementById('devdata').textContent)]).then(a=>{BASE=a.flat();BIDS=new Set(BASE.map(b=>b.id));return loadLang(L)}).then(()=>render()).catch(()=>{$('#main').innerHTML='<div class="wrap empty">Error loading data</div>'});
 (async()=>{const cfg={firebaseConfig:{
   apiKey: "AIzaSyBClLzsqEg64RDkbB3vKZgSijbPwkFdjL8",
   authDomain: "stock-balance-lbo2j-f703e.firebaseapp.com",
