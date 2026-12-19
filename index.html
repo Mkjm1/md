@@ -366,6 +366,7 @@ html{background:var(--bg)}body{background:transparent!important}
 @media (prefers-color-scheme:dark){.wm{opacity:.12}}
 .box,details.cat,.incl,.foot,.card2{background:color-mix(in srgb,var(--pan2) 80%,transparent)!important}
 .card,.chips,.fs{background:color-mix(in srgb,var(--bg) 78%,transparent)!important}
+.mb:has(.wlogo) .mx{position:absolute;top:10px;inset-inline-end:10px;float:none;margin:0}
 .wlogo{display:block;width:150px;height:150px;margin:0 auto 10px;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
 .flogo{display:block;width:180px;height:180px;margin:0 auto}
 .mb:has(.wlogo) h2{text-align:center}
@@ -488,7 +489,7 @@ function home(){const x=t(),D=all(),q=$('#q').value.trim().toLowerCase();
 function fig(d,k,preview){const x=t(),id=d[k],cap=x.S[k];
  if(id)return`<figure class="fig has"><img data-img="${esc(id)}" alt="${esc(cap)}" data-a="img"><button class="zm" data-a="img" data-img="${esc(id)}" aria-label="${x.zoom}" title="${x.zoom}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>${isAdmin&&!preview?`<div class="tools"><button class="btn s" data-a="up" data-id="${esc(d.id)}" data-k="${k}">${x.chimg}</button><button class="btn s r" data-a="rmimg" data-id="${esc(d.id)}" data-k="${k}">${x.rmimg}</button></div>`:''}<figcaption class="cap">${esc(cap)}</figcaption></figure>`;
  return`<figure class="fig"><div class="ph"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--c)"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/></svg><h4>${esc(cap)}</h4><div>${isAdmin&&!preview?`<button class="btn p s" data-a="up" data-id="${esc(d.id)}" data-k="${k}">${x.upimg}</button>`:esc(x.noimg)}</div></div></figure>`}
-function devBody(d,preview){const x=t(),S=x.S,c=CC[(d.cat||1)-1];let n=0;const acc=(k,title,inner)=>{const key=d.id+':'+k,op=preview||OPEN.has(key);return`<details class="box acc" id="s-${k}" data-k="${esc(key)}"${op?' open':''}><summary><h3><em>${++n}</em>${title}</h3><span class="chev" aria-hidden="true"></span></summary><div class="acb">${inner}</div></details>`},sec=(k,inner)=>acc(k,S[k],inner);
+function devBody(d,preview){const x=t(),S=x.S,c=CC[(d.cat||1)-1];let n=0;const acc=(k,title,inner)=>{const key=d.id+':'+k,op=preview||!CLOSED.has(key);return`<details class="box acc" id="s-${k}" data-k="${esc(key)}"${op?' open':''}><summary><h3><em>${++n}</em>${title}</h3><span class="chev" aria-hidden="true"></span></summary><div class="acb">${inner}</div></details>`},sec=(k,inner)=>acc(k,S[k],inner);
  const arr=k=>F(d,k)||[];
  let h=`<div style="--c:${c}">`;
  h+=fig(d,'img',preview);
@@ -507,7 +508,7 @@ function devBody(d,preview){const x=t(),S=x.S,c=CC[(d.cat||1)-1];let n=0;const a
 function devHead(d,preview){const x=t(),i=(d.cat||1)-1;return`<div class="dh" style="--c:${CC[i]};background:${CC[i]}">${d.num?`<div class="num">${x.num} ${d.num}</div>`:''}<h1>${esc(F(d,'n'))}</h1><div class="alt">${esc(altName(d))}</div><span class="bd">${x.badge[i]}</span>${isAdmin&&!preview?`<div class="adm"><button class="btn s" data-a="edit" data-id="${esc(d.id)}">${x.edit}</button><button class="btn s" data-a="del" data-id="${esc(d.id)}" style="color:var(--acc)">${x.del}</button></div>`:''}</div>`}
 function device(id){const x=t(),D=all(),i=D.findIndex(d=>d.id===id);if(i<0)return`<div class="wrap"><div class="empty">${x.none}</div><p style="text-align:center"><a href="#" class="btn">${x.back}</a></p></div>`;
  const d=D[i],p=D[i-1],nx=D[i+1];
- return`<div class="wrap dv"><div class="crumb"><a href="#" class="btn s">${L==='ar'?'→':'←'} ${x.back}</a></div>${devHead(d)}<nav class="toc2">${['o','h','c','d','p','t','u','s','pr','f'].map(k=>`<a href="#d-${esc(d.id)}" data-a="jump" data-k="${k}">${x.S[k]}</a>`).join('')}<button class="accall" data-a="accall">${x.openAll}</button></nav><p class="acchint">${x.tapOpen}</p>${devBody(d)}${fs&&!isAdmin?`<div class="nbtn"><button class="btn" data-a="note" data-id="${esc(d.id)}">✎ ${x.note}</button></div>`:''}<nav class="pn">${p?`<a href="#d-${esc(p.id)}"><small>${x.prev}</small>${esc(F(p,'n'))}</a>`:'<span></span>'}${nx?`<a href="#d-${esc(nx.id)}"><small>${x.next}</small>${esc(F(nx,'n'))}</a>`:''}</nav></div>`}
+ return`<div class="wrap dv"><div class="crumb"><a href="#" class="btn s">${L==='ar'?'→':'←'} ${x.back}</a></div>${devHead(d)}<nav class="toc2">${['o','h','c','d','p','t','u','s','pr','f'].map(k=>`<a href="#d-${esc(d.id)}" data-a="jump" data-k="${k}">${x.S[k]}</a>`).join('')}<button class="accall" data-a="accall">${[...CLOSED].some(k=>k.startsWith(d.id+':'))?x.openAll:x.closeAll}</button></nav>${devBody(d)}${fs&&!isAdmin?`<div class="nbtn"><button class="btn" data-a="note" data-id="${esc(d.id)}">✎ ${x.note}</button></div>`:''}<nav class="pn">${p?`<a href="#d-${esc(p.id)}"><small>${x.prev}</small>${esc(F(p,'n'))}</a>`:'<span></span>'}${nx?`<a href="#d-${esc(nx.id)}"><small>${x.next}</small>${esc(F(nx,'n'))}</a>`:''}</nav></div>`}
 
 /* ---------- forms ---------- */
 const FT={o:'para',h:'pair',c:'pair',d:'list',p:'para',ps:'list',t:'list',u:'list',s:'pair',pr:'list',co:'list',f:'pair'};
@@ -559,8 +560,8 @@ async function compress(file){const bmp=await createImageBitmap(file);let m=1600
  return u}
 
 /* ---------- requests ---------- */
-let MYR=[],REQ=[],NOTES=[],USERS=0;const OPEN=new Set();
-document.addEventListener('toggle',e=>{const el=e.target;if(el&&el.matches&&el.matches('details.acc')){el.open?OPEN.add(el.dataset.k):OPEN.delete(el.dataset.k);const b=document.querySelector('.accall');if(b){const ds=[...document.querySelectorAll('#main details.acc')];b.textContent=ds.some(x=>!x.open)?t().openAll:t().closeAll}}},true);
+let MYR=[],REQ=[],NOTES=[],USERS=0;const OPEN=new Set(),CLOSED=new Set();
+document.addEventListener('toggle',e=>{const el=e.target;if(el&&el.matches&&el.matches('details.acc')){const kk=el.dataset.k;if(kk.startsWith('cat:'))el.open?OPEN.add(kk):OPEN.delete(kk);else el.open?CLOSED.delete(kk):CLOSED.add(kk);const b=document.querySelector('.accall');if(b){const ds=[...document.querySelectorAll('#main details.acc')];b.textContent=ds.some(x=>!x.open)?t().openAll:t().closeAll}}},true);
 function noteForm(id){const x=t(),d=all().find(v=>v.id===id);if(!d)return;modal(`<h2>${x.noteH}</h2><p><b>${esc(F(d,'n'))}</b></p><p>${x.noteP}</p><div class="fld"><textarea id="ntx" rows="5" maxlength="2000" placeholder="${x.noteT}"></textarea></div><div class="row"><button class="btn p" data-a="notesend" data-id="${esc(id)}">${x.noteSend}</button><button class="btn" data-a="mclose">${x.close}</button></div>`,{now:1})}
 function noteList(){const x=t(),N=NOTES.slice().sort((a,b)=>b.at-a.at);return N.map(n=>`<div class="nt"><small>${x.device}: <b>${esc(n.devName||n.devId)}</b> — ${fmtD(n.at)}</small><p>${esc(n.text)}</p><small>${x.from}: ${esc(n.name||x.guest)} — <span dir="ltr">${esc(n.email||'')}</span></small><div class="row" style="margin-top:8px"><a class="btn s" href="#d-${esc(n.devId)}">${x.openDev}</a><button class="btn s p" data-a="notedone" data-nid="${esc(n.id)}">${x.done}</button></div></div>`).join('')||`<p class="empty">${x.noNotes}</p>`}
 const rName=r=>(r[L]&&r[L].n)||(r.ar&&r.ar.n)||(r.en&&r.en.n)||'';
