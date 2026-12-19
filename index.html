@@ -361,8 +361,11 @@ details.acc[open]>summary .chev::before{border-color:#fff}
 @media (prefers-reduced-motion:reduce){.dbg i{animation:none}.gk{opacity:1;transform:none}}
 </style>
 <style>
-.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.2}
-@media (prefers-color-scheme:dark){.wm{opacity:.22}}
+html{background:var(--bg)}body{background:transparent!important}
+.wm{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.16}
+@media (prefers-color-scheme:dark){.wm{opacity:.12}}
+.box,details.cat,.incl,.foot,.card2{background:color-mix(in srgb,var(--pan2) 80%,transparent)!important}
+.card,.chips,.fs{background:color-mix(in srgb,var(--bg) 78%,transparent)!important}
 .wlogo{display:block;width:150px;height:150px;margin:0 auto 10px;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
 .flogo{display:block;width:180px;height:180px;margin:0 auto}
 .mb:has(.wlogo) h2{text-align:center}
