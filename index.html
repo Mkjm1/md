@@ -360,8 +360,15 @@ details.acc[open]>summary .chev::before{border-color:#fff}
 @media (prefers-reduced-motion:reduce){.dbg i{animation:none}.gk{opacity:1;transform:none}}
 </style>
 <style>
-.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.07}
-@media (prefers-color-scheme:dark){.wm{opacity:.09}}
+.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.13}
+@media (prefers-color-scheme:dark){.wm{opacity:.15}}
+details.cat{background:var(--pan2);border-radius:16px;border-inline-start:5px solid var(--c);margin-top:14px;transition:box-shadow .25s}
+details.cat:hover{box-shadow:0 10px 28px rgb(6 50 90/.1)}
+details.cat>summary{padding:14px 18px}
+details.cat .sech{border:0;margin:0;padding:0;flex:1}
+details.cat .sech .cd{display:block;margin:2px 0 0;font-size:14px;color:var(--mut)}
+details.cat .grid{padding:4px 16px 18px}
+@media(max-width:600px){details.cat .sech h2{font-size:19px}details.cat .sech .cd{display:none}details.cat>summary{padding:12px 14px}details.cat .grid{padding:4px 10px 14px}}
 body:has(.dash) .wm{opacity:.05}
 .brand i.lg{background:#fff url(logo-256.png) center/cover;animation:none}.brand i.lg svg{display:none}
 </style>
@@ -466,7 +473,7 @@ function home(){const x=t(),D=all(),q=$('#q').value.trim().toLowerCase();
  h+=`<nav class="chips" aria-label="sections"><button class="chip" data-a="cat" data-c="0" aria-pressed="${!catF}">${x.all}</button>${x.cats.map((c,i)=>`<button class="chip" data-a="cat" data-c="${i+1}" aria-pressed="${catF===i+1}">${c}</button>`).join('')}</nav>`;
  let any=0;
  for(let c=1;c<=5;c++){if(catF&&catF!==c)continue;const L2=D.filter(d=>d.cat===c&&match(d));if(!L2.length)continue;any=1;
-  h+=`<section class="sec" style="--c:${CC[c-1]}"><div class="sech"><i>${ico(c-1)}</i><div><h2>${x.cats[c-1]}</h2></div><small>${L2.length} ${x.devs}</small></div><div class="grid">${L2.map(d=>`<a class="card" href="#d-${esc(d.id)}" style="--c:${CC[c-1]}"><span class="n">${d.num}</span><span><b>${esc(F(d,'n'))}</b><small>${esc(altName(d))}</small>${d.isNew?`<span class="tag">${x.newT}</span>`:''}</span></a>`).join('')}</div></section>`}
+  const ck='cat:'+c,op=q||catF===c||OPEN.has(ck);h+=`<details class="sec acc cat" data-k="${ck}" style="--c:${CC[c-1]}"${op?' open':''}><summary><div class="sech"><i>${ico(c-1)}</i><div><h2>${x.cats[c-1]}</h2><small class="cd">${x.catd[c-1]}</small></div><small>${L2.length} ${x.devs}</small></div><span class="chev" aria-hidden="true"></span></summary><div class="grid acb">${L2.map(d=>`<a class="card" href="#d-${esc(d.id)}" style="--c:${CC[c-1]}"><span class="n">${d.num}</span><span><b>${esc(F(d,'n'))}</b><small>${esc(altName(d))}</small>${d.isNew?`<span class="tag">${x.newT}</span>`:''}</span></a>`).join('')}</div></details>`}
  if(!any)h+=`<div class="empty">${x.none}</div>`;
  return h+`</div>`}
 
