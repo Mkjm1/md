@@ -77,6 +77,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
 </style>
 <footer class="foot"><div class="wrap">
 <div class="tip"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--pri);flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg><p id="ftip"></p><button class="btn p" data-a="add" id="ftb"></button></div>
+<img class="flogo" src="logo.webp" alt="" width="180" height="180">
 <p id="fcon" class="fcon"></p>
 <small id="fby"></small>
 </div></footer>
@@ -360,8 +361,11 @@ details.acc[open]>summary .chev::before{border-color:#fff}
 @media (prefers-reduced-motion:reduce){.dbg i{animation:none}.gk{opacity:1;transform:none}}
 </style>
 <style>
-.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.13}
-@media (prefers-color-scheme:dark){.wm{opacity:.15}}
+.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:url(logo.webp) center 58%/min(78vw,560px) no-repeat;opacity:.2}
+@media (prefers-color-scheme:dark){.wm{opacity:.22}}
+.wlogo{display:block;width:150px;height:150px;margin:0 auto 10px;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+.flogo{display:block;width:180px;height:180px;margin:0 auto}
+.mb:has(.wlogo) h2{text-align:center}
 details.cat{background:var(--pan2);border-radius:16px;border-inline-start:5px solid var(--c);margin-top:14px;transition:box-shadow .25s}
 details.cat:hover{box-shadow:0 10px 28px rgb(6 50 90/.1)}
 details.cat>summary{padding:14px 18px}
@@ -734,7 +738,7 @@ function checkNotes(){if(notified||!U||isAdmin)return;const x=t(),u=MYR.filter(r
  const m={html:`<h2>${x.notH}</h2>${body}<div class="row"><button class="btn p" data-a="mclose">${x.close}</button></div>`,onClose:()=>{u.forEach(r=>FB.updateDoc(FB.doc(fs,'mdg_requests',r.id),{seen:true}).catch(()=>{}))}};
  if(cur){MQ.unshift(cur);cur=null}show(m)}
 let welShown=false;
-function welcome(){if(welShown||isAdmin)return;welShown=true;const x=t();const nu=fs&&!U;modal(nu?`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></div><h2>${x.welNewH}</h2><p>${x.welNew}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.welNewBtn}</button><button class="btn" data-a="mclose">${x.welBrowse}</button></div></div>`:`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--acc);display:grid;place-items:center;margin:0 auto 12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5h4.2l2.1-5 3.4 10.5 3-8.5 1.8 3h5.5"/></svg></div><h2>${x.welH}</h2><p>${x.wel}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.add}</button><button class="btn" data-a="mclose">${x.later}</button></div></div>`)}
+function welcome(){if(welShown||isAdmin)return;welShown=true;const x=t();const nu=fs&&!U;modal(nu?`<div style="text-align:center"><img class="wlogo" src="logo.webp" alt=""><h2>${x.welNewH}</h2><p>${x.welNew}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.welNewBtn}</button><button class="btn" data-a="mclose">${x.welBrowse}</button></div></div>`:`<div style="text-align:center"><img class="wlogo" src="logo.webp" alt=""><h2>${x.welH}</h2><p>${x.wel}</p><p style="color:var(--mut);font-size:14px">${x.by}</p><div class="row" style="justify-content:center"><button class="btn p" data-a="welgo">${x.add}</button><button class="btn" data-a="mclose">${x.later}</button></div></div>`)}
 
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,x=t();
  if(k==='mclose'){if(a.tagName!=='A')e.preventDefault();closeM();return}
